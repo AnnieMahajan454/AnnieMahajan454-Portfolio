@@ -1,48 +1,34 @@
-import { useState } from "react";
-import "./App.css";
-import NavBar from "./components/navbar";
+import { Analytics } from "@vercel/analytics/react";
+import Navbar from "./components/navbar";
 import Hero from "./components/hero";
 import About from "./components/about";
-import Technologies from "./components/technologies";
-import Experience from "./components/experience";
+import Skills from "./components/skills";
 import Projects from "./components/projects";
-import CONTACT from "./components/contact";
-import StarsCanvas from "./components/starBackground";
-import { Analytics } from "@vercel/analytics/react"
-import bhole from "./assets/blackhole.webm";
+import Experience from "./components/experience";
+import Research from "./components/research";
+import Contact from "./components/contact";
 
 function App() {
-  // eslint-disable-next-line no-empty-pattern
-  const [] = useState(0);
-
   return (
-    <div className="overflow-x-hidden text-neutral-300 antialiased selection:bg-cyan-300 selection:text-cyan-900">
-      <div className="fixed top-0 -z-10 h-full w-full">
-      
-        <div className="absolute top-0 z-[-2] h-screen w-screen bg-[#030014]"></div>     
-      {/* <div className="absolute top-0 z-[-2] h-screen w-screen bg-[#030014 ] bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
-      <div className="absolute bottom-0 z-[-2] h-screen w-screen bg-[radial-gradient(ellipse_35%_35%_at_50%_120%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div> */}
-      <StarsCanvas/>
+    <div className="relative min-h-screen overflow-x-hidden bg-[#07070c] text-neutral-300 antialiased selection:bg-violet-400/30 selection:text-white">
+      {/* background: soft glows + faint grid */}
+      <div className="pointer-events-none fixed inset-0 -z-0">
+        <div className="absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-violet-600/20 blur-[120px]" />
+        <div className="absolute top-[40%] -right-40 h-[420px] w-[420px] rounded-full bg-cyan-500/10 blur-[120px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
       </div>
-        
-      <div className="container mx-auto px-8 pt-28">
-      <video
-        src={bhole}
-        //type="video/webm"
-        className="absolute rotate-180 top-[-340px] left-0 w-[700px] h-[670px] lg:w-full lg:h-[700px] -z-10 object-cover overflow-hidden opacity-70"
-        autoPlay  
-        loop
-        muted
-      />
-        <Analytics />     
-        <NavBar />
+
+      <Navbar />
+      <main className="relative mx-auto max-w-6xl px-6">
         <Hero />
         <About />
-        <Technologies/>
-        <Experience/>
-        <Projects/>
-        <CONTACT/>
-      </div>
+        <Skills />
+        <Projects />
+        <Experience />
+        <Research />
+        <Contact />
+      </main>
+      <Analytics />
     </div>
   );
 }
