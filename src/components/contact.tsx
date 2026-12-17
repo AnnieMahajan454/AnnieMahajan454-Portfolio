@@ -1,5 +1,5 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { HiLocationMarker, HiMail, HiPhone } from "react-icons/hi";
+import { HiLocationMarker, HiMail } from "react-icons/hi";
 import { PROFILE } from "../constants";
 import { Reveal } from "./ui";
 
@@ -29,9 +29,6 @@ const Contact = () => (
           </a>
           <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">
             <FaGithub /> GitHub
-          </a>
-          <a href={`tel:${PROFILE.phone.replace(/-/g, "")}`} className="inline-flex items-center gap-2 hover:text-white">
-            <HiPhone /> {PROFILE.phone}
           </a>
           <span className="inline-flex items-center gap-2">
             <HiLocationMarker /> {PROFILE.location}

@@ -13,7 +13,6 @@ export const PROFILE = {
   status: "Open to AI engineering, data and technology roles for 2027",
   location: "Chennai, India",
   email: "mahajanannie411@gmail.com",
-  phone: "+91-9596842411",
   github: "https://github.com/AnnieMahajan454",
   linkedin: "https://www.linkedin.com/in/annie-mahajan-1v7i0v4u/",
 };
